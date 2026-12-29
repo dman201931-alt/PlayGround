@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101510" />
+  <title>Bluegrass Run — a Kentucky street adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="load-mark">BR<span>·</span></div>
+    <div class="load-copy"><b>BLUEGRASS RUN</b><small>LOUISVILLE, KENTUCKY · 1998</small></div>
+    <div class="load-track"><i></i></div>
+    <div class="load-note">TUNING THE RADIO<span> · </span>PLEASE WAIT</div>
+  </div>
+  <main id="game" class="game-shell" aria-label="Bluegrass Run game">
+    <canvas id="world"></canvas>
+    <div class="topbar">
+      <div class="brand"><div class="brand-icon">B<span>R</span></div><div><strong>BLUEGRASS <em>RUN</em></strong><small>THE COMMONWEALTH IS YOURS</small></div></div>
+      <div class="top-right"><div class="weather"><span class="sun-icon">☀</span><span>72°</span><i></i><span id="clock">16:42</span></div><button class="help-btn" id="helpBtn" aria-label="Open tutorial">?</button></div>
+    </div>
+    <section class="mission-card" id="missionCard">
+      <div class="mission-kicker"><span class="live-dot"></span><span id="missionType">ACTIVE JOB</span><span class="mission-index" id="missionIndex">01 / 03</span></div>
+      <h1 id="missionTitle">A little favor</h1><p id="missionDescription">Meet Lucia outside the Bluebird Diner.</p>
+      <div class="mission-bottom"><span class="mission-reward">✦ <b id="missionReward">$250</b></span><button id="missionButton">TRACK JOB <span>↗</span></button></div>
+    </section>
+    <section class="status-card"><div class="player-line"><div class="avatar">J</div><div><strong>JOHN SINCLAIR</strong><small>“JOHNNY” · LOCAL DRIVER</small></div></div><div class="status-rule"></div><div class="cash-line"><span>CASH</span><b id="cash">$1,240</b></div><div class="wanted-head"><span>NOTORIETY</span><span id="wantedLabel">CLEAN RECORD</span></div><div class="stars" id="stars" aria-label="Wanted level, zero stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="status-foot"><span class="pulse"></span><span id="statusText">JUST KEEP IT EASY</span></div></section>
+    <section class="map-card"><div class="map-head"><span>◆</span> NEIGHBORHOOD <small>LIVE</small></div><canvas id="minimap" width="220" height="220"></canvas><div class="map-legend"><i class="legend-player"></i> YOU <i class="legend-job"></i> JOB</div></section>
+    <div class="location-pill"><span class="loc-pin">⌖</span><div><small>NOW ENTERING</small><b id="locationName">OLD LOUISVILLE</b></div><span class="loc-divider"></span><span class="loc-coords" id="coords">38.24° N</span></div>
+    <div class="interaction-prompt" id="interactionPrompt"><span class="keycap">E</span><span id="interactionText">TALK TO LUCIA</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="controls-hint"><span>WASD</span> MOVE <i>·</i> <span>SHIFT</span> RUN <i>·</i> <span>E</span> INTERACT <i>·</i> <span>SPACE</span> BRAKE</div>
+    <div class="action-bar">
+      <button class="action-btn weapon-btn" id="weaponBtn" aria-label="Equip flare launcher"><span class="action-icon">⌁</span><span><b>FLARE</b><small>DEFENSE</small></span><span class="action-key">F</span></button>
+      <button class="action-btn enter-btn" id="enterBtn"><span class="action-icon">↗</span><span><b id="enterLabel">GET IN</b><small>VEHICLE</small></span><span class="action-key">E</span></button>
+      <button class="action-btn phone-btn" id="phoneBtn"><span class="action-icon">▣</span><span><b>PHONE</b><small>CONTACTS</small></span><span class="action-key">P</span></button>
+    </div>
+    <div class="mobile-pad" id="mobilePad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div>
+  </main>
+  <div class="modal-backdrop" id="tutorialModal"><article class="modal"><button class="modal-close" data-close>×</button><div class="modal-kicker">JOHNNY'S FIELD NOTES <span id="tutorialCount">01 / 04</span></div><div class="modal-art" id="tutorialArt">⌖</div><h2 id="tutorialTitle">Welcome to the Bluegrass</h2><p id="tutorialText">You're John Sinclair, but everyone around here calls you Johnny. Lucia is waiting nearby—and your camper is parked just off the road.</p><div class="tutorial-dots" id="tutorialDots"></div><div class="modal-actions"><button class="skip-btn" data-close>GOT IT</button><button class="next-btn" id="tutorialNext">NEXT <span>→</span></button></div></article></div>
+  <div class="modal-backdrop" id="phoneModal"><article class="modal phone-modal"><button class="modal-close" data-close>×</button><div class="modal-kicker">JOHNNY'S CONTACTS <span>LOUISVILLE, KY</span></div><div class="contact-row"><div class="contact-avatar lucia-avatar">L</div><div><h3>Lucia</h3><p>Girlfriend · “Call me when you're ready.”</p></div><button id="callLucia">CALL</button></div><div class="contact-row"><div class="contact-avatar">M</div><div><h3>Mack</h3><p>Mechanic · “I can find you a set of wheels.”</p></div><button id="callMack">CALL</button></div><div class="phone-note">No signal? You're probably under a bridge.</div></article></div>
+  <div class="modal-backdrop" id="placeModal"><article class="modal"><button class="modal-close" data-close>×</button><div class="modal-kicker">A QUIET PLACE <span>SAFEHOUSE</span></div><div class="modal-art">⌂</div><h2 id="placeTitle">The camper</h2><p id="placeText">Your home on wheels. A little cramped, but it beats sleeping in the car.</p><div class="modal-actions"><button class="skip-btn" data-close>STEP OUT</button><button class="next-btn" id="restBtn">REST UP <span>↗</span></button></div></article></div>
+  <div class="modal-backdrop" id="missionModal"><article class="modal mission-modal"><button class="modal-close" data-close>×</button><div class="modal-kicker">BLUEGRASS JOB BOARD <span>3 JOBS</span></div><h2>Pick a little adventure.</h2><div id="jobList"></div></article></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
