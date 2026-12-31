@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#171a18" />
+  <title>Night Shift Bakery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" aria-live="polite">
+    <div class="loader-card">
+      <div class="brand-mark">☾</div>
+      <p class="eyebrow">AFTER HOURS • EST. 1987</p>
+      <h1>Night Shift<br><em>Bakery</em></h1>
+      <p class="loader-copy">Warm bread. Cold cameras. Keep the lights on.</p>
+      <div class="loading-track"><span></span></div>
+      <p class="loading-label">Warming the ovens<span class="dots">...</span></p>
+    </div>
+    <div class="loader-bottom">A small-town bakery management game</div>
+  </div>
+
+  <main class="game-shell" id="gameShell" aria-label="Night Shift Bakery game">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">☾</div><div><strong>Night Shift</strong><small>BAKERY & CO.</small></div></div>
+      <div class="shift-label"><span class="live-dot"></span> NIGHT SHIFT <span class="shift-date">• FRIDAY, 11:48 PM</span></div>
+      <div class="top-stats">
+        <div class="stat"><span class="stat-icon">$</span><div><small>TAKINGS</small><strong id="money">$28</strong></div></div>
+        <div class="stat"><span class="stat-icon clock-icon">◷</span><div><small>TIME LEFT</small><strong id="timer">03:00</strong></div></div>
+        <button class="sound-button" id="soundButton" aria-label="Toggle sound" title="Toggle sound">♫</button>
+      </div>
+    </header>
+
+    <section class="intro-row">
+      <div><p class="eyebrow">YOUR FIRST NIGHT</p><h2>One eye on the oven.<br><em>One eye on the cameras.</em></h2></div>
+      <div class="goal-card"><div class="goal-icon">✦</div><div><small>TONIGHT'S TARGET</small><strong id="goalText">$120</strong><span>Make it to sunrise with the till full.</span></div><div class="goal-meter"><i id="goalMeter"></i></div></div>
+    </section>
+
+    <section class="main-grid">
+      <section class="bakery-panel panel">
+        <div class="panel-heading"><div><span class="section-number">01</span><h3>The counter</h3></div><span class="open-badge"><i></i> OPEN</span></div>
+        <div class="shop-scene">
+          <div class="window-glow"></div><div class="shelf shelf-top"><span>✦</span><span>✦</span><span>✦</span></div>
+          <div class="scene-clock">11:48 <small>PM</small></div>
+          <div class="wall-sign">GOOD<br><em>EVENING</em></div>
+          <div class="pendant pendant-one"></div><div class="pendant pendant-two"></div>
+          <div class="counter-front"><div class="counter-top"></div><div class="display-case"><div class="case-shelf"></div><span>🥐</span><span>🍞</span><span>🥧</span></div><div class="register">▰</div></div>
+          <div class="customer-spot" id="customerSpot"><div class="no-customer"><div class="door-icon">↗</div><strong>Quiet for now</strong><span>The bell above the door will ring soon.</span></div></div>
+          <div class="scene-floor"></div>
+        </div>
+        <div class="customer-bar">
+          <div class="guest-avatar" id="guestAvatar">—</div>
+          <div class="guest-details"><div class="guest-name-row"><strong id="guestName">Waiting for a customer</strong><span class="mood-tag" id="guestMood">COUNTER CLEAR</span></div><span id="guestOrder">Bake something lovely while you wait.</span></div>
+          <button class="serve-button" id="serveButton" disabled><span>Serve order</span><b>↗</b></button>
+        </div>
+        <div class="counter-note" id="counterNote"><span class="note-star">✦</span> Normal customers order from the menu. If someone seems off, check every camera before you decide.</div>
+      </section>
+
+      <section class="camera-panel panel">
+        <div class="panel-heading camera-heading"><div><span class="section-number">02</span><h3>Security room</h3></div><span class="rec-badge"><i></i> REC</span></div>
+        <div class="monitor-frame">
+          <div class="monitor-topline"><span>CAM 0<span id="cameraNumber">1</span> / <span id="cameraName">FRONT COUNTER</span></span><span class="monitor-time" id="cameraClock">23:48:00</span></div>
+          <div class="camera-view" id="cameraView">
+            <div class="scanlines"></div><div class="cam-corner corner-tl"></div><div class="cam-corner corner-tr"></div><div class="cam-corner corner-bl"></div><div class="cam-corner corner-br"></div>
+            <div class="cam-room"><div class="cam-window"></div><div class="cam-lamp"></div><div class="cam-counter"></div><div class="cam-guest" id="camGuest"><span class="cam-guest-head"></span><span class="cam-guest-body"></span></div><div class="cam-monster" id="camMonster"><span class="monster-eyes">••</span></div></div>
+            <div class="camera-empty" id="cameraEmpty">NO CUSTOMER IN FRAME</div>
+            <div class="signal-label" id="signalLabel">SIGNAL SECURE</div>
+          </div>
+          <div class="camera-switcher"><button class="cam-arrow" id="prevCamera" aria-label="Previous camera">‹</button><button class="cam-select active" data-camera="1"><span>01</span> COUNTER</button><button class="cam-select" data-camera="2"><span>02</span> BACK HALL</button><button class="cam-select" data-camera="3"><span>03</span> FRONT DOOR</button><button class="cam-arrow" id="nextCamera" aria-label="Next camera">›</button></div>
+        </div>
+        <div class="camera-tip"><span class="tip-icon">⌕</span><div><strong>Look twice.</strong><span>Some things don't show up at the counter. Scan all three feeds before you make the call.</span></div></div>
+        <button class="dismiss-button" id="dismissButton" disabled><span>☞</span> Tell them, “Sorry, you have to leave.” <b>↗</b></button>
+      </section>
+    </section>
+
+    <section class="bottom-grid">
+      <section class="kitchen-panel panel">
+        <div class="panel-heading"><div><span class="section-number">03</span><h3>Kitchen & pantry</h3></div><span class="inventory-label">PANTRY <b id="pantryCount">12</b> FLOUR</span></div>
+        <div class="recipe-grid">
+          <button class="recipe-card" data-recipe="roll"><span class="food-icon">🥐</span><span class="recipe-copy"><strong>Butter roll</strong><small>Flour 1 · 8 sec</small></span><span class="recipe-price">$9</span><span class="cook-line"><i></i></span></button>
+          <button class="recipe-card" data-recipe="loaf"><span class="food-icon">🍞</span><span class="recipe-copy"><strong>Honey loaf</strong><small>Flour 2 · 12 sec</small></span><span class="recipe-price">$16</span><span class="cook-line"><i></i></span></button>
+          <button class="recipe-card" data-recipe="pie"><span class="food-icon">🥧</span><span class="recipe-copy"><strong>Moon pie</strong><small>Flour 3 · 17 sec</small></span><span class="recipe-price">$25</span><span class="cook-line"><i></i></span></button>
+        </div>
+        <div class="stock-row"><span class="stock-label">READY TO SELL</span><div class="stock-items" id="stockItems"><span class="empty-stock">Nothing on the shelf yet — start baking.</span></div><button class="restock-button" id="restockButton">Buy flour <b>$8</b></button></div>
+      </section>
+      <section class="upgrades-panel panel">
+        <div class="panel-heading"><div><span class="section-number">04</span><h3>Shop upgrades</h3></div><span class="upgrade-caption">MAKE TONIGHT EASIER</span></div>
+        <div class="upgrade-list">
+          <button class="upgrade-row" data-upgrade="oven"><span class="upgrade-symbol">♨</span><span class="upgrade-info"><strong>Quick-bake oven <small id="ovenLevel">LV. 0</small></strong><small>Cook everything 20% faster.</small></span><span class="upgrade-cost" id="ovenCost">$45 <b>↗</b></span></button>
+          <button class="upgrade-row" data-upgrade="camera"><span class="upgrade-symbol">◉</span><span class="upgrade-info"><strong>Sharper cameras <small id="cameraLevel">LV. 0</small></strong><small>Spot shadows on more camera feeds.</small></span><span class="upgrade-cost" id="cameraCost">$55 <b>↗</b></span></button>
+        </div>
+      </section>
+    </section>
+    <footer><span>✦ <b>NIGHT SHIFT BAKERY</b> — A little warmth goes a long way.</span><span>KEEP THE DOOR. KEEP THE TILL. KEEP WATCH.</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="end-overlay hidden" id="endOverlay"><div class="end-card"><div class="end-moon">☾</div><p class="eyebrow">THE SUN IS COMING UP</p><h2 id="endTitle">Shift complete.</h2><p id="endMessage"></p><div class="end-stats"><div><small>TAKINGS</small><strong id="endMoney">$0</strong></div><div><small>GUESTS SERVED</small><strong id="endServed">0</strong></div></div><button id="restartButton">Start another night <b>↗</b></button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
